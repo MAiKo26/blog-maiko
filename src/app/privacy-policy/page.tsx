@@ -1,17 +1,16 @@
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 function PrivacyPage() {
   return (
-    <div className="dark:text-white text-black">
-      <div className="mx-auto flex max-w-xl flex-col gap-5 p-3 lg:p-10">
-        <header>
-          <h1>Privacy Policy for maiko26 Blog</h1>
-          <p>
-            <strong>Effective Date:</strong> 25/10/2024
-          </p>
-        </header>
-
+    <div className="mx-auto max-w-2xl py-12">
+      <p className="text-primary-500 font-mono text-[11px] tracking-[0.08em] uppercase">
+        // legal
+      </p>
+      <article className="prose mt-4 max-w-none">
+        <h1>Privacy Policy for maiko26 Blog</h1>
+        <p>
+          <strong>Effective Date:</strong> 25/10/2024
+        </p>
         <section>
           <h2>1. Information We Do Not Collect</h2>
           <p>
@@ -20,7 +19,6 @@ function PrivacyPage() {
             names, emails, addresses, or payment information.
           </p>
         </section>
-
         <section>
           <h2>2. Use of Third-Party Services</h2>
           <p>
@@ -50,21 +48,19 @@ function PrivacyPage() {
             dictate how they use your data.
           </p>
         </section>
-
         <section>
           <h2>3. Cookies and Tracking Technologies</h2>
           <p>
-            maiko26 Blog itself does not use cookies, but third-party services such
-            as Google Analytics and Google Adsense may use cookies to collect
-            user data and provide personalized experiences. For more details,
-            please refer to
+            maiko26 Blog itself does not use cookies, but third-party services
+            such as Google Analytics and Google Adsense may use cookies to
+            collect user data and provide personalized experiences. For more
+            details, please refer to{" "}
             <Link href="https://policies.google.com/privacy" target="_blank">
               Google&apos;s Privacy Policy
             </Link>
             .
           </p>
         </section>
-
         <section>
           <h2>4. Data Sharing</h2>
           <p>
@@ -73,20 +69,19 @@ function PrivacyPage() {
             maiko26 Blog does not control their use of this data.
           </p>
         </section>
-
         <section>
           <h2>5. Your Rights</h2>
           <p>
-            Since maiko26 Blog does not collect personal information, there is no
-            data to access, modify, or delete. However, you can manage cookies
-            or opt-out of personalized ads via your browser settings or through
+            Since maiko26 Blog does not collect personal information, there is
+            no data to access, modify, or delete. However, you can manage
+            cookies or opt-out of personalized ads via your browser settings or
+            through{" "}
             <Link href="https://adssettings.google.com" target="_blank">
               Google&apos;s Ads Settings
-            </Link>
+            </Link>{" "}
             page.
           </p>
         </section>
-
         <section>
           <h2>6. Changes to the Privacy Policy</h2>
           <p>
@@ -95,25 +90,14 @@ function PrivacyPage() {
             review this page periodically to stay informed.
           </p>
         </section>
-
-        {/* <section>
-          <h2>7. Contact Us</h2>
-          <p>
-            If you have any questions or concerns about this Privacy Policy, you
-            can contact us at:
-          </p>
-          <p>
-            Email:
-            <a href="mailto:contact@maiko26.tn">contact@maiko26.tn</a>
-          </p>
-        </section> */}
-        <footer>
-          <p>
-            <Button variant="link" className="p-0">
-              <Link href="/">Go back to homepage</Link>
-            </Button>
-          </p>
-        </footer>
+      </article>
+      <div className="border-border mt-10 border-t pt-5">
+        <Link
+          href="/"
+          className="text-primary-500 hover:text-primary-600 inline-flex items-center gap-2 font-mono text-xs transition-colors"
+        >
+          <span aria-hidden="true">←</span> back to index
+        </Link>
       </div>
     </div>
   );

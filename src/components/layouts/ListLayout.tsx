@@ -27,14 +27,11 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   const nextPage = currentPage + 1 <= totalPages;
 
   return (
-    <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-      <nav className="flex justify-between">
+    <div className="border-border border-t pt-6 pb-8">
+      <nav className="text-muted-foreground flex items-center justify-between font-mono text-xs">
         {!prevPage && (
-          <button
-            className="cursor-auto disabled:opacity-50"
-            disabled={!prevPage}
-          >
-            Previous
+          <button className="cursor-auto opacity-40" disabled={!prevPage}>
+            ← previous
           </button>
         )}
         {prevPage && (
@@ -45,24 +42,26 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
                 : `/${basePath}/page/${currentPage - 1}`
             }
             rel="prev"
+            className="text-primary-500 hover:text-primary-600 transition-colors"
           >
-            Previous
+            ← previous
           </Link>
         )}
         <span>
           {currentPage} of {totalPages}
         </span>
         {!nextPage && (
-          <button
-            className="cursor-auto disabled:opacity-50"
-            disabled={!nextPage}
-          >
-            Next
+          <button className="cursor-auto opacity-40" disabled={!nextPage}>
+            next →
           </button>
         )}
         {nextPage && (
-          <Link href={`/${basePath}/page/${currentPage + 1}`} rel="next">
-            Next
+          <Link
+            href={`/${basePath}/page/${currentPage + 1}`}
+            rel="next"
+            className="text-primary-500 hover:text-primary-600 transition-colors"
+          >
+            next →
           </Link>
         )}
       </nav>
@@ -90,83 +89,84 @@ export default function ListLayout({
 
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
+      <div className="pt-10">
+        <header className="border-border border-b pb-6">
+          <p className="text-primary-500 font-mono text-[11px] tracking-[0.08em] uppercase">
+            // archive
+          </p>
+          <h1 className="text-foreground mt-3 font-sans text-3xl leading-tight font-semibold tracking-[-0.025em] sm:text-4xl md:text-5xl">
             {title}
           </h1>
-          <div className="relative max-w-lg">
+          <div className="relative mt-6 max-w-lg">
             <label>
               <span className="sr-only">Search articles</span>
+              <span
+                aria-hidden="true"
+                className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-xs"
+              >
+                $
+              </span>
               <input
                 aria-label="Search articles"
                 type="text"
                 onChange={(e) => setSearchValue(e.target.value)}
-                placeholder="Search articles"
-                className="block w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-900 dark:bg-gray-800 dark:text-gray-100"
+                placeholder="filter articles..."
+                className="border-border bg-field/60 text-foreground placeholder:text-muted-foreground focus:border-primary-500 block w-full border py-2 pr-4 pl-8 font-mono text-xs focus:ring-0"
               />
             </label>
-            <svg
-              className="absolute right-3 top-3 h-5 w-5 text-gray-400 dark:text-gray-300"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
           </div>
-        </div>
-        <ul>
-          {!filteredBlogPosts.length && "No posts found."}
+        </header>
+        <ul className="divide-border divide-y">
+          {!filteredBlogPosts.length && (
+            <li className="text-muted-foreground py-8 font-mono text-sm">
+              No posts found.
+            </li>
+          )}
           {displayPosts.map((post) => {
             const { date, title, summary, tags, slug } = post;
             return (
-              <li key={slug} className="py-4">
-                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
+              <li key={slug} className="py-8">
+                <article className="grid gap-2 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6">
                   <dl>
                     <dt className="sr-only">Published on</dt>
-                    <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
+                    <dd className="text-muted-foreground font-mono text-xs leading-6">
                       <time dateTime={date}>
                         {formatDate(date, siteMetadata.locale)}
                       </time>
                     </dd>
                   </dl>
-                  <div className="space-y-3 xl:col-span-3">
-                    <div>
-                      <h3 className="text-2xl font-bold leading-8 tracking-tight">
-                        <Link
-                          href={`/${slug}`}
-                          className="text-gray-900 dark:text-gray-100"
-                        >
-                          {title}
-                        </Link>
-                      </h3>
-                      <div className="flex flex-wrap">
-                        {tags?.map((tag) => <Tag key={tag} text={tag} />)}
+                  <div className="min-w-0">
+                    <h3 className="text-foreground font-sans text-2xl leading-tight font-semibold tracking-[-0.02em]">
+                      <Link
+                        href={`/${slug}`}
+                        className="hover:text-primary-500 transition-colors"
+                      >
+                        {title}
+                      </Link>
+                    </h3>
+                    {tags?.length ? (
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                        {tags.map((tag) => (
+                          <Tag key={tag} text={tag} />
+                        ))}
                       </div>
-                    </div>
-                    <div className="prose max-w-none text-gray-500 dark:text-gray-400">
+                    ) : null}
+                    <p className="text-muted-foreground mt-3 max-w-2xl text-[15px] leading-relaxed">
                       {summary}
-                    </div>
+                    </p>
                   </div>
                 </article>
               </li>
             );
           })}
         </ul>
+        {pagination && pagination.totalPages > 1 && !searchValue && (
+          <Pagination
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+          />
+        )}
       </div>
-      {pagination && pagination.totalPages > 1 && !searchValue && (
-        <Pagination
-          currentPage={pagination.currentPage}
-          totalPages={pagination.totalPages}
-        />
-      )}
     </>
   );
 }
