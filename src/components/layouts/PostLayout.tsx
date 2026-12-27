@@ -2,7 +2,6 @@ import Image from "@/components/Image";
 import Link from "@/components/Link";
 import PageTitle from "@/components/PageTitle";
 import ScrollTopAndComment from "@/components/ScrollTopAndComment";
-import SectionContainer from "@/components/SectionContainer";
 import Tag from "@/components/Tag";
 import siteMetadata from "@/constants/siteMetadata";
 import { FrontMatter } from "@/interfaces/posts-interface";
@@ -16,13 +15,6 @@ const editUrl = (path: string) =>
 const discussUrl = (path: string) =>
   `https://x.com/intent/tweet?url=${encodeURIComponent(`${siteMetadata.siteUrl}/${path}`)}`;
 
-const postDateTemplate: Intl.DateTimeFormatOptions = {
-  weekday: "long",
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-};
-
 interface LayoutProps {
   FrontMatter: FrontMatter;
   children: ReactNode;
@@ -33,124 +25,121 @@ export default async function PostLayout({
   children,
 }: LayoutProps) {
   return (
-    <SectionContainer>
+    <div>
       <ScrollTopAndComment />
-      <article>
-        <div className="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
-          <header className="pt-6 xl:pb-6">
-            <div className="space-y-1 text-center">
-              <dl className="space-y-10">
-                <div>
-                  <dt className="sr-only">Published on</dt>
-                  <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-                    <time dateTime={FrontMatter.date}>
-                      {new Date(FrontMatter.date).toLocaleDateString(
-                        siteMetadata.locale,
-                        postDateTemplate,
-                      )}
-                    </time>
-                  </dd>
-                </div>
-              </dl>
-              <div>
-                <PageTitle>{FrontMatter.title}</PageTitle>
-              </div>
-            </div>
-          </header>
-          <div className="grid-rows-[auto_1fr] divide-y divide-gray-200 pb-8 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0 dark:divide-gray-700">
-            <dl className="pt-6 pb-10 xl:border-b xl:border-gray-200 xl:pt-11 xl:dark:border-gray-700">
-              <dt className="sr-only">Authors</dt>
-              <dd>
-                <ul className="flex flex-wrap justify-center gap-4 sm:space-x-12 xl:block xl:space-y-8 xl:space-x-0">
-                  {
-                    <li
-                      className="flex items-center space-x-2"
-                      key={author.name}
-                    >
-                      {author.avatar && (
-                        <Image
-                          src={author.avatar}
-                          width={38}
-                          height={38}
-                          alt="avatar"
-                          className="h-10 w-10 rounded-full"
-                        />
-                      )}
-                      <dl className="text-sm leading-5 font-medium whitespace-nowrap">
-                        <dt className="sr-only">Name</dt>
-                        <dd className="text-gray-900 dark:text-gray-100">
-                          {author.name}
-                        </dd>
-                        <dt className="sr-only">Twitter</dt>
-                        <dd>
-                          {author.twitter && (
-                            <Link
-                              href={author.twitter}
-                              className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                            >
-                              {author.twitter
-                                .replace("https://twitter.com/", "@")
-                                .replace("https://x.com/", "@")}
-                            </Link>
-                          )}
-                        </dd>
-                      </dl>
-                    </li>
-                  }
-                </ul>
-              </dd>
-            </dl>
-            <div className="divide-y divide-gray-200 xl:col-span-3 xl:row-span-2 xl:pb-0 dark:divide-gray-700">
-              {FrontMatter.series && FrontMatter.series.title && (
-                <div className="not-prose mt-4">
-                  <Suspense
-                    fallback={
-                      <PostSeriesBoxSkeleton
-                        currentSerie={FrontMatter.series}
-                      />
-                    }
-                  >
-                    <SeriesCardWrapper currentSerie={FrontMatter.series} />
-                  </Suspense>
-                </div>
+      <article className="pt-10 lg:pt-14">
+        <header className="border-border border-b pb-8">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.08em] uppercase">
+            <span className="text-primary-500">// post</span>
+            <span className="text-muted-foreground" aria-hidden="true">
+              ·
+            </span>
+            <time dateTime={FrontMatter.date} className="text-muted-foreground">
+              {new Date(FrontMatter.date).toLocaleDateString(
+                siteMetadata.locale,
+                {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                },
               )}
-              <div className="pt-10 pb-8">{children}</div>
-              <div className="pt-6 pb-6 text-sm text-gray-700 dark:text-gray-300">
-                <Link href={discussUrl(FrontMatter.slug)} rel="nofollow">
-                  Discuss on X
-                </Link>
-                {` • `}
-                <Link href={editUrl(FrontMatter.slug)}>View on GitHub</Link>
-              </div>
-            </div>
-            <footer>
-              <div className="divide-gray-200 text-sm leading-5 font-medium xl:col-start-1 xl:row-start-2 xl:divide-y dark:divide-gray-700">
-                {FrontMatter.tags && (
-                  <div className="py-4 xl:py-8">
-                    <h2 className="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">
-                      Tags
-                    </h2>
-                    <div className="flex flex-wrap">
-                      {FrontMatter.tags.map((tag) => (
-                        <Tag key={tag} text={tag} />
-                      ))}
-                    </div>
-                  </div>
+            </time>
+          </div>
+          <div className="mt-4">
+            <PageTitle>{FrontMatter.title}</PageTitle>
+          </div>
+        </header>
+        <div className="grid gap-10 py-10 xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-14">
+          <aside aria-label="About the author">
+            <div className="flex items-center gap-3 xl:flex-col xl:items-start xl:gap-4">
+              {author.avatar && (
+                <span className="border-foreground bg-panel block h-12 w-12 flex-none border p-[3px]">
+                  <Image
+                    src={author.avatar}
+                    width={38}
+                    height={38}
+                    alt=""
+                    className="h-full w-full object-cover grayscale transition-[filter] duration-200 hover:grayscale-0"
+                  />
+                </span>
+              )}
+              <dl className="text-sm leading-5">
+                <dt className="sr-only">Name</dt>
+                <dd className="text-foreground font-medium">{author.name}</dd>
+                <dt className="sr-only">Role</dt>
+                <dd className="text-muted-foreground mt-1 font-mono text-[10.5px] tracking-[0.08em] uppercase">
+                  {author.occupation}
+                </dd>
+                {author.twitter && (
+                  <>
+                    <dt className="sr-only">Twitter</dt>
+                    <dd className="mt-1.5 font-mono text-[11px]">
+                      <Link
+                        href={author.twitter}
+                        className="text-primary-500 hover:text-primary-600 transition-colors"
+                      >
+                        {author.twitter
+                          .replace("https://twitter.com/", "@")
+                          .replace("https://x.com/", "@")}
+                      </Link>
+                    </dd>
+                  </>
                 )}
+              </dl>
+            </div>
+            {FrontMatter.tags && (
+              <div className="border-border mt-6 border-t pt-5">
+                <h2 className="text-muted-foreground font-mono text-[10.5px] tracking-[0.08em] uppercase">
+                  // tags
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
+                  {FrontMatter.tags.map((tag) => (
+                    <Tag key={tag} text={tag} />
+                  ))}
+                </div>
               </div>
-              <div className="pt-4 xl:pt-8">
-                <Link
-                  href="/"
-                  className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                  aria-label="Back to the blog"
+            )}
+            <div className="border-border mt-6 border-t pt-5">
+              <Link
+                href="/"
+                className="text-primary-500 hover:text-primary-600 inline-flex font-mono text-xs transition-colors"
+              >
+                <span aria-hidden="true">←</span> back to index
+              </Link>
+            </div>
+          </aside>
+          <div className="min-w-0">
+            {FrontMatter.series && FrontMatter.series.title && (
+              <div className="not-prose mb-8">
+                <Suspense
+                  fallback={
+                    <PostSeriesBoxSkeleton currentSerie={FrontMatter.series} />
+                  }
                 >
-                  &larr; Back to the blog
-                </Link>
+                  <SeriesCardWrapper currentSerie={FrontMatter.series} />
+                </Suspense>
               </div>
-            </footer>
+            )}
+            {children}
+            <div className="border-border text-muted-foreground mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-5 font-mono text-xs">
+              <Link
+                href={discussUrl(FrontMatter.slug)}
+                rel="nofollow noopener noreferrer"
+                className="text-primary-500 hover:text-primary-600 transition-colors"
+              >
+                discuss on X <span aria-hidden="true">↗</span>
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                href={editUrl(FrontMatter.slug)}
+                className="text-primary-500 hover:text-primary-600 transition-colors"
+              >
+                view on GitHub <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
           </div>
         </div>
       </article>
-    </SectionContainer>
+    </div>
   );
 }

@@ -8,7 +8,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { FrontMatter } from "@/interfaces/posts-interface";
 import { useCallback, useEffect, useState } from "react";
 import SearchButton from "./SearchButton";
@@ -57,55 +56,70 @@ export default function BlogSearchDialog({
   }, [searchQuery, allFrontMatters]);
 
   return (
-    <>
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogTrigger asChild>
-          <SearchButton onClick={openSearchDialog} />
-        </DialogTrigger>
-        <DialogContent className="sm:max-w-3xl">
-          <DialogHeader>
-            <DialogTitle>Search Blogs</DialogTitle>
-            <DialogDescription>
-              Start typing to search through blog posts. Press Esc to close.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="flex w-full items-center justify-around gap-20">
-              <Label htmlFor="search" className="text-right">
-                Search
-              </Label>
-              <Input
-                id="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="col-span-3"
-                placeholder="Enter search terms..."
-                autoFocus
-              />
-            </div>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <SearchButton onClick={openSearchDialog} />
+      </DialogTrigger>
+      <DialogContent className="border-border bg-panel gap-0 p-0 sm:max-w-2xl">
+        <DialogHeader className="border-border border-b px-5 py-4">
+          <DialogTitle className="text-primary-500 font-mono text-[11px] font-medium tracking-[0.08em] uppercase">
+            // search
+          </DialogTitle>
+          <DialogDescription className="text-muted-foreground font-mono text-[11px]">
+            type to filter posts · esc to close
+          </DialogDescription>
+        </DialogHeader>
+        <div className="border-border border-b px-5 py-4">
+          <label htmlFor="search" className="sr-only">
+            Search posts
+          </label>
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="text-primary-500 pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 font-mono text-xs"
+            >
+              $
+            </span>
+            <Input
+              id="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="text-foreground placeholder:text-muted-foreground h-9 border-0 bg-transparent pr-0 pl-4 font-mono text-sm focus-visible:border-0 focus-visible:ring-0"
+              placeholder="grep posts..."
+              autoFocus
+            />
           </div>
-          <div className="mt-4 max-h-[300px] overflow-y-auto">
-            {filteredBlogs.length > 0 ? (
-              <ul className="space-y-2">
-                {filteredBlogs.map((blog) => (
-                  <li key={blog.slug} className="border-b pb-2">
-                    <Link href={`/${blog.slug}`}>
-                      <h3 className="font-semibold">{blog.title}</h3>
-                      <p className="truncate text-sm text-gray-600">
-                        {blog.summary}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-center text-gray-500">
-                No matching blogs found.
-              </p>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
+        </div>
+        <div className="max-h-[320px] overflow-y-auto p-2">
+          {filteredBlogs.length > 0 ? (
+            <ul className="flex flex-col">
+              {filteredBlogs.map((blog) => (
+                <li
+                  key={blog.slug}
+                  className="border-border border-b last:border-b-0"
+                >
+                  <Link
+                    href={`/${blog.slug}`}
+                    onClick={() => setIsOpen(false)}
+                    className="hover:bg-field block px-3 py-3 transition-colors"
+                  >
+                    <h3 className="text-foreground font-sans text-sm font-medium">
+                      {blog.title}
+                    </h3>
+                    <p className="text-muted-foreground mt-1 truncate font-mono text-[11px]">
+                      {blog.summary}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-muted-foreground px-3 py-6 text-center font-mono text-xs">
+              no matching posts found.
+            </p>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

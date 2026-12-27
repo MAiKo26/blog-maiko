@@ -1,7 +1,6 @@
 "use client";
 import Link from "@/components/Link";
 import Tag from "@/components/Tag";
-import { Button } from "@/components/ui/button";
 import siteMetadata from "@/constants/siteMetadata";
 import { FrontMatter } from "@/interfaces/posts-interface";
 import { DateFilteringHelper } from "@/lib/DateFilteringHelper";
@@ -15,74 +14,77 @@ export default function Home({ posts }: { posts: FrontMatter[] }) {
   const postsFiltered = DateFilteringHelper(posts);
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-          {!postsFiltered.length && "No posts found."}
+      <div>
+        <div className="border-border flex items-baseline justify-between border-b pt-10 pb-3 font-mono text-[11px] tracking-[0.08em] uppercase">
+          <span className="text-primary-500">// latest</span>
+          <span className="text-muted-foreground">
+            {postsFiltered.length}{" "}
+            {postsFiltered.length === 1 ? "post" : "posts"}
+          </span>
+        </div>
+        <ul className="divide-border divide-y">
+          {!postsFiltered.length && (
+            <li className="text-muted-foreground py-10 font-mono text-sm">
+              No posts found.
+            </li>
+          )}
           {postsFiltered.slice(0, maxPosts).map((post) => {
             const { slug, date, title, summary, tags } = post;
             return (
-              <li key={slug} className="py-12">
-                <article>
-                  <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                    <dl>
-                      <dt className="sr-only">Published on</dt>
-                      <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                        <time dateTime={date}>
-                          {formatDate(date, siteMetadata.locale)}
-                        </time>
-                      </dd>
-                    </dl>
-                    <div className="space-y-5 xl:col-span-3">
-                      <div className="space-y-6">
-                        <div>
-                          <h2 className="text-2xl font-bold leading-8 tracking-tight">
-                            <Link
-                              href={`/${slug}`}
-                              className="text-gray-900 dark:text-gray-100"
-                            >
-                              {title}
-                            </Link>
-                          </h2>
-                          <div className="flex flex-wrap">
-                            {tags.map((tag) => (
-                              <Tag key={tag} text={tag} />
-                            ))}
-                          </div>
-                        </div>
-                        <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                          {summary}
-                        </div>
+              <li key={slug} className="py-10">
+                <article className="grid gap-3 xl:grid-cols-[10rem_minmax(0,1fr)] xl:gap-10">
+                  <dl>
+                    <dt className="sr-only">Published on</dt>
+                    <dd className="text-muted-foreground font-mono text-xs leading-6">
+                      <time dateTime={date}>
+                        {formatDate(date, siteMetadata.locale)}
+                      </time>
+                    </dd>
+                  </dl>
+                  <div className="min-w-0">
+                    <h2 className="text-foreground font-sans text-2xl leading-tight font-semibold tracking-[-0.02em]">
+                      <Link
+                        href={`/${slug}`}
+                        className="hover:text-primary-500 transition-colors"
+                      >
+                        {title}
+                      </Link>
+                    </h2>
+                    {tags?.length ? (
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                        {tags.map((tag) => (
+                          <Tag key={tag} text={tag} />
+                        ))}
                       </div>
-                      <div className="text-base font-medium leading-6">
-                        <Link
-                          href={`/${slug}`}
-                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                          aria-label={`Read more: "${title}"`}
-                        >
-                          Read more &rarr;
-                        </Link>
-                      </div>
-                    </div>
+                    ) : null}
+                    <p className="text-muted-foreground mt-3 max-w-2xl text-[15px] leading-relaxed">
+                      {summary}
+                    </p>
+                    <Link
+                      href={`/${slug}`}
+                      className="text-primary-500 hover:text-primary-600 mt-4 inline-flex font-mono text-xs transition-colors"
+                      aria-label={`Read more: "${title}"`}
+                    >
+                      read more <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </article>
               </li>
             );
           })}
         </ul>
+        {postsFiltered.length > maxPosts && (
+          <div className="border-border flex justify-end border-t py-6">
+            <button
+              type="button"
+              onClick={() => setMaxPosts(maxPosts + 20)}
+              className="border-border bg-panel text-foreground hover:border-primary-500 hover:text-primary-500 inline-flex items-center gap-2 border px-4 py-2 font-mono text-xs transition-colors"
+            >
+              $ load more <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        )}
       </div>
-      {postsFiltered.length > maxPosts && (
-        <div className="flex justify-end text-base font-medium leading-6">
-          <Button
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-            onClick={() => setMaxPosts(maxPosts + 20)}
-          >
-            Load More
-          </Button>
-        </div>
-      )}
-      {/* <div className="flex items-center justify-center pt-4">
-        <NewsletterForm />
-      </div> */}
     </>
   );
 }

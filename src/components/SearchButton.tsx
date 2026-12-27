@@ -1,13 +1,16 @@
+import { Search } from "lucide-react";
+
 const SearchButton = ({ onClick }: { onClick: () => void }) => {
   return (
     <button
       onClick={onClick}
       aria-label="Search"
-      className="focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground bg-muted/50 text-muted-foreground relative inline-flex h-8 w-52 items-center justify-start gap-2 whitespace-nowrap rounded-[0.5rem] border px-4 py-2 text-sm font-normal shadow-none transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 sm:pr-12 md:w-64 lg:w-72 xl:w-80"
+      className="border-border bg-field/60 text-muted-foreground hover:border-primary-500 hover:text-foreground focus-visible:ring-ring relative inline-flex h-8 w-8 items-center justify-center gap-2 border font-mono text-xs transition-colors focus-visible:ring-1 focus-visible:outline-none sm:w-64 sm:justify-start sm:px-3 sm:pr-12 lg:w-72"
     >
-      <span className="hidden md:inline-flex">Search articles...</span>
-      <span className="inline-flex md:hidden">Search...</span>
-      <kbd className="bg-muted pointer-events-none absolute right-[0.3rem] top-[0.3rem] hidden h-5 select-none items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
+      <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span className="hidden truncate sm:inline">search articles...</span>
+      <span className="sr-only sm:hidden">Search articles</span>
+      <kbd className="border-border bg-panel text-muted-foreground pointer-events-none absolute top-1/2 right-2 hidden h-5 -translate-y-1/2 items-center gap-1 border px-1.5 font-mono text-[10px] font-medium select-none sm:inline-flex">
         <span className="text-xs">⌘</span>K
       </kbd>
     </button>

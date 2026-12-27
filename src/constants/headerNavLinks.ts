@@ -1,7 +1,7 @@
 const headerNavLinks = [
-  { href: "/", title: "Home" },
-  { href: "/tags", title: "Topics" },
-  { href: "https://portfolio.maiko26.tn", title: "About" },
+  { href: "/", title: "index" },
+  { href: "/tags", title: "topics" },
+  { href: "https://portfolio.maiko26.tn", title: "portfolio" },
 ];
 
 export default headerNavLinks;

@@ -29,14 +29,11 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   const nextPage = currentPage + 1 <= totalPages;
 
   return (
-    <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-      <nav className="flex justify-between">
+    <div className="border-border border-t pt-6 pb-8">
+      <nav className="text-muted-foreground flex items-center justify-between font-mono text-xs">
         {!prevPage && (
-          <button
-            className="cursor-auto disabled:opacity-50"
-            disabled={!prevPage}
-          >
-            Previous
+          <button className="cursor-auto opacity-40" disabled={!prevPage}>
+            ← previous
           </button>
         )}
         {prevPage && (
@@ -47,24 +44,26 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
                 : `/${basePath}/page/${currentPage - 1}`
             }
             rel="prev"
+            className="text-primary-500 hover:text-primary-600 transition-colors"
           >
-            Previous
+            ← previous
           </Link>
         )}
         <span>
           {currentPage} of {totalPages}
         </span>
         {!nextPage && (
-          <button
-            className="cursor-auto disabled:opacity-50"
-            disabled={!nextPage}
-          >
-            Next
+          <button className="cursor-auto opacity-40" disabled={!nextPage}>
+            next →
           </button>
         )}
         {nextPage && (
-          <Link href={`/${basePath}/page/${currentPage + 1}`} rel="next">
-            Next
+          <Link
+            href={`/${basePath}/page/${currentPage + 1}`}
+            rel="next"
+            className="text-primary-500 hover:text-primary-600 transition-colors"
+          >
+            next →
           </Link>
         )}
       </nav>
@@ -80,6 +79,7 @@ export default function ListLayoutWithTags({
   tagData,
 }: ListLayoutProps) {
   const pathname = usePathname();
+  const activeTag = decodeURI(pathname.split("/tags/")[1] ?? "");
 
   const tagKeys = Object.keys(tagData);
   const sortedTags = tagKeys.sort((a, b) => tagData[b] - tagData[a]);
@@ -90,92 +90,102 @@ export default function ListLayoutWithTags({
       : DateFilteringHelper(posts);
 
   return (
-    <>
-      <div>
-        <div className="pb-6 pt-6">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:hidden sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            {title}
-          </h1>
-        </div>
-        <div className="flex sm:space-x-24">
-          <div className="hidden h-full max-h-screen min-w-[280px] max-w-[280px] flex-wrap overflow-auto rounded bg-gray-50 pt-5 shadow-md dark:bg-gray-900/70 dark:shadow-gray-800/40 sm:flex">
-            <div className="px-6 py-4">
-              <Link
-                href={`/`}
-                className="font-bold uppercase text-gray-700 hover:text-primary-500 dark:text-gray-300 dark:hover:text-primary-500"
-              >
-                All Posts
-              </Link>
-              <ul>
-                {sortedTags.map((t) => {
-                  return (
-                    <li key={t} className="my-3">
-                      {decodeURI(pathname.split("/tags/")[1]) === slug(t) ? (
-                        <h3 className="inline px-3 py-2 text-sm font-bold uppercase text-primary-500">
-                          {`${t} (${tagData[t]})`}
-                        </h3>
-                      ) : (
-                        <Link
-                          href={`/tags/${slug(t)}`}
-                          className="px-3 py-2 text-sm font-medium uppercase text-gray-500 hover:text-primary-500 dark:text-gray-300 dark:hover:text-primary-500"
-                          aria-label={`View posts tagged ${t}`}
-                        >
-                          {`${t} (${tagData[t]})`}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-          <div>
-            <ul>
-              {displayPosts.map((post) => {
-                const { date, title, summary, tags, slug } = post;
+    <div className="pt-10">
+      <header className="border-border border-b pb-6">
+        <p className="text-primary-500 font-mono text-[11px] tracking-[0.08em] uppercase">
+          // topic
+        </p>
+        <h1 className="text-foreground mt-3 font-sans text-3xl leading-tight font-semibold tracking-[-0.025em] sm:text-4xl">
+          {title}
+        </h1>
+      </header>
+      <div className="flex flex-col gap-10 py-8 sm:flex-row sm:gap-12">
+        <aside className="hidden w-[220px] flex-none sm:block">
+          <div className="border-border bg-panel border p-5">
+            <Link
+              href="/"
+              className="text-muted-foreground hover:text-primary-500 font-mono text-[11px] tracking-[0.08em] uppercase transition-colors"
+            >
+              all posts
+            </Link>
+            <ul className="border-border mt-4 space-y-3 border-t pt-4">
+              {sortedTags.map((t) => {
+                const isActive = activeTag === slug(t);
                 return (
-                  <li key={slug} className="py-5">
-                    <article className="flex flex-col space-y-2 xl:space-y-0">
-                      <dl>
-                        <dt className="sr-only">Published on</dt>
-                        <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                          <time dateTime={date} suppressHydrationWarning>
-                            {formatDate(date, siteMetadata.locale)}
-                          </time>
-                        </dd>
-                      </dl>
-                      <div className="space-y-3">
-                        <div>
-                          <h2 className="text-2xl font-bold leading-8 tracking-tight">
-                            <Link
-                              href={`/${slug.split("/").slice(1).join("/")}`}
-                              className="text-gray-900 dark:text-gray-100"
-                            >
-                              {title}
-                            </Link>
-                          </h2>
-                          <div className="flex flex-wrap">
-                            {tags?.map((tag) => <Tag key={tag} text={tag} />)}
-                          </div>
-                        </div>
-                        <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                          {summary}
-                        </div>
-                      </div>
-                    </article>
+                  <li key={t}>
+                    {isActive ? (
+                      <h3 className="text-primary-500 font-mono text-xs lowercase">
+                        #{t}{" "}
+                        <span className="text-muted-foreground">
+                          ({tagData[t]})
+                        </span>
+                      </h3>
+                    ) : (
+                      <Link
+                        href={`/tags/${slug(t)}`}
+                        className="text-foreground hover:text-primary-500 font-mono text-xs lowercase transition-colors"
+                        aria-label={`View posts tagged ${t}`}
+                      >
+                        #{t}{" "}
+                        <span className="text-muted-foreground">
+                          ({tagData[t]})
+                        </span>
+                      </Link>
+                    )}
                   </li>
                 );
               })}
             </ul>
-            {pagination && pagination.totalPages > 1 && (
-              <Pagination
-                currentPage={pagination.currentPage}
-                totalPages={pagination.totalPages}
-              />
-            )}
           </div>
+        </aside>
+        <div className="min-w-0 flex-1">
+          <ul className="divide-border divide-y">
+            {displayPosts.map((post) => {
+              const { date, title, summary, tags, slug: postSlug } = post;
+              return (
+                <li key={postSlug} className="py-8 first:pt-0">
+                  <article className="grid gap-2 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6">
+                    <dl>
+                      <dt className="sr-only">Published on</dt>
+                      <dd className="text-muted-foreground font-mono text-xs leading-6">
+                        <time dateTime={date} suppressHydrationWarning>
+                          {formatDate(date, siteMetadata.locale)}
+                        </time>
+                      </dd>
+                    </dl>
+                    <div className="min-w-0">
+                      <h2 className="text-foreground font-sans text-2xl leading-tight font-semibold tracking-[-0.02em]">
+                        <Link
+                          href={`/${postSlug.split("/").slice(1).join("/")}`}
+                          className="hover:text-primary-500 transition-colors"
+                        >
+                          {title}
+                        </Link>
+                      </h2>
+                      {tags?.length ? (
+                        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                          {tags.map((tag) => (
+                            <Tag key={tag} text={tag} />
+                          ))}
+                        </div>
+                      ) : null}
+                      <p className="text-muted-foreground mt-3 max-w-2xl text-[15px] leading-relaxed">
+                        {summary}
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+          {pagination && pagination.totalPages > 1 && (
+            <Pagination
+              currentPage={pagination.currentPage}
+              totalPages={pagination.totalPages}
+            />
+          )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
